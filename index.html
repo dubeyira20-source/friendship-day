@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Friendship Day ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffb6d9,#ffdff0);
+overflow-x:hidden;
+color:white;
+text-align:center;
+}
+
+header{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+header h1{
+font-size:42px;
+margin-bottom:20px;
+animation:zoom 2s infinite alternate;
+}
+
+header p{
+font-size:20px;
+margin-bottom:30px;
+}
+
+button{
+padding:15px 35px;
+border:none;
+border-radius:30px;
+background:#ff4d88;
+color:white;
+font-size:18px;
+cursor:pointer;
+}
+
+section{
+display:none;
+padding:40px 20px;
+}
+
+@keyframes zoom{
+from{transform:scale(1);}
+to{transform:scale(1.08);}
+}
+.gallery{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+max-width:700px;
+margin:30px auto;
+}
+
+.gallery img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+transition:.4s;
+cursor:pointer;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+  #letter{
+max-width:700px;
+margin:30px auto;
+padding:25px;
+background:rgba(255,255,255,0.2);
+backdrop-filter:blur(10px);
+border-radius:20px;
+line-height:1.8;
+font-size:20px;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+#typing{
+color:white;
+}
+  video{
+margin-top:20px;
+box-shadow:0 5px 20px rgba(0,0,0,0.3);
+  }
+  audio{
+width:90%;
+max-width:500px;
+margin-top:20px;
+border-radius:15px;
+  }
+  .heart{
+position:fixed;
+bottom:-30px;
+font-size:25px;
+animation:floatHeart 6s linear forwards;
+pointer-events:none;
+z-index:9999;
+}
+
+@keyframes floatHeart{
+0%{
+transform:translateY(0) scale(1);
+opacity:1;
+}
+
+100%{
+transform:translateY(-110vh) scale(1.5);
+opacity:0;
+}
+}
+  .sparkle{
+position:fixed;
+font-size:18px;
+animation:spark 3s linear forwards;
+pointer-events:none;
+z-index:9998;
+}
+
+@keyframes spark{
+0%{
+opacity:1;
+transform:translateY(0);
+}
+
+100%{
+opacity:0;
+transform:translateY(-120px);
+}
+}
+  #giftMessage{
+max-width:750px;
+margin:30px auto;
+background:rgba(255,255,255,.2);
+padding:30px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+animation:zoom 1s;
+  }
+  .confetti{
+position:fixed;
+top:-20px;
+width:12px;
+height:12px;
+border-radius:50%;
+animation:confettiFall 4s linear forwards;
+z-index:9999;
+}
+
+@keyframes confettiFall{
+0%{
+transform:translateY(-20px) rotate(0deg);
+opacity:1;
+}
+100%{
+transform:translateY(110vh) rotate(720deg);
+opacity:0;
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>💖 Happy Friendship Day 💖</h1>
+
+<p>A Special Surprise For You ❤️</p>
+
+<button onclick="startSurprise()">
+🎁 Open Surprise
+</button>
+
+</header>
+
+<section id="mainContent">
+
+  <h2>📸 Our Beautiful Memories</h2>
+
+<div class="gallery">
+
+<img src="photo1.jpg" alt="Photo 1">
+
+<img src="photo2.jpg" alt="Photo 2">
+
+<img src="photo3.jpg" alt="Photo 3">
+
+<img src="photo4.jpg" alt="Photo 4">
+
+<img src="photo5.jpg" alt="Photo 5">
+
+</div>
+  <h2 style="margin-top:50px;">💌 A Letter For You</h2>
+
+<div id="letter">
+    <p id="typing"></p>
+</div>
+  <h2 style="margin-top:50px;">🎥 Our Special Video</h2>
+
+<video controls width="90%" style="max-width:700px;border-radius:20px;">
+    <source src="friendship.mp4" type="video/mp4">
+    Your browser does not support video.
+</video>
+<h2 style="margin-top:50px;">🎵 Background Music</h2>
+
+<audio id="bgMusic" controls loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+  <h2 style="margin-top:50px;">🎵 Background Music</h2>
+
+<audio id="bgMusic" controls loop>
+    <source src="mahive.mp3" type="audio/mpeg">
+</audio>
+  <h2 style="margin-top:60px;">🎁 One Last Surprise</h2>
+
+<button onclick="showGift()">
+💝 Open My Gift
+</button>
+
+<div id="giftMessage" style="display:none; margin-top:30px;">
+
+<h1>🎉 Happy Friendship Day 🎉</h1>
+
+<p style="font-size:22px; line-height:1.8; padding:20px;">
+No matter what happens in life,<br>
+I promise I'll always cherish our friendship. ❤️<br><br>
+
+Thank you for making my life beautiful.<br>
+You are truly one of the best people I've ever met. 🌸💖
+</p>
+
+</div>
+</section>
+
+<script>
+
+  const letterText =
+`Dear Best Friend ❤️,
+
+Happy Friendship Day! 🌸
+
+Thank you for always being there for me.
+Every memory with you is special.
+
+I hope our friendship stays forever. 💖`;
+
+let i = 0;
+
+function typeLetter(){
+
+if(i < letterText.length){
+
+document.getElementById("typing").innerHTML += letterText.charAt(i);
+
+i++;
+
+setTimeout(typeLetter,40);
+
+}
+}
+function startSurprise() {
+    document.querySelector("header").style.display = "none";
+    document.getElementById("mainContent").style.display = "block";
+}
+const music = document.getElementById("bgMusic");
+
+document.addEventListener("click", function () {
+    music.play().catch(() => {});
+}, { once: true });
+  setInterval(function(){
+
+let heart = document.createElement("div");
+
+heart.className = "heart";
+
+heart.innerHTML = "💖";
+
+heart.style.left = Math.random()*100 + "vw";
+
+document.body.appendChild(heart);
+
+setTimeout(function(){
+heart.remove();
+},6000);
+
+},500);
+  setInterval(function(){
+
+let star = document.createElement("div");
+
+star.className = "sparkle";
+
+star.innerHTML = "✨";
+
+star.style.left = Math.random()*100 + "vw";
+star.style.top = Math.random()*100 + "vh";
+
+document.body.appendChild(star);
+
+setTimeout(function(){
+star.remove();
+},3000);
+
+},700);
+  function showGift() {
+
+    document.getElementById("giftMessage").style.display = "block";
+
+    confettiBlast();
+
+}
+
+function confettiBlast(){
+
+    const colors=["#ff4d88","#ffd700","#00c3ff","#7fff00","#ffffff"];
+
+    for(let i=0;i<100;i++){
+
+        let c=document.createElement("div");
+
+        c.className="confetti";
+
+        c.style.left=Math.random()*100+"vw";
+
+        c.style.background=colors[Math.floor(Math.random()*colors.length)];
+
+        document.body.appendChild(c);
+
+        setTimeout(()=>{
+            c.remove();
+        },4000);
+
+    }
+}
+</script>
+<footer style="margin-top:60px;padding:30px;font-size:18px;">
+💖 Made with Love for My Best Friend 💖
+</footer>
+</body>
+</html>
